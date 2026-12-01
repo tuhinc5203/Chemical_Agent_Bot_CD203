@@ -41,24 +41,6 @@ Only three features were intentionally added to the agent to minimize the risk o
 
 OpenCode/ChatGPT was used to help plan the implementation, inspect the assignment requirements, write and revise `Homework2.py`, debug Qwen interpretation failures, add validation safeguards, and create automated tests. The generated code and tests were run locally in the provided `cdd203-hw2` environment during development.
 
-## Testing
-
-After activating the environment, run the unit tests:
-
-```bash
-python -m unittest -v test_homework2.py
-```
-
-The unit suite contains 17 standard-library `unittest` tests. These do not load Qwen. They cover the RDKit property layer, schema validation, SMILES validation, provenance checks, memory behavior, reset behavior, comparison logic, fallback validation, and import safety.
-
-Run the real-Qwen integration script:
-
-```bash
-python integration_qwen_homework2.py
-```
-
-The integration script loads `Qwen/Qwen3-4B` once and runs real model-based routing checks for the PDF wording examples, all eight properties, ring distinctions, donor versus acceptor requests, charged/stereochemical/multi-fragment SMILES, missing and invalid SMILES, unrelated and mixed requests, memory, comparisons, and fallback negative cases. These tests exercise the current implementation, but they are not a claim that hidden grader tests will pass.
-
 ## Known Limitations
 
 - SMILES provenance uses a heuristic boundary check to distinguish complete SMILES from surrounding prose. It blocks cases like extracting `CCO` from `CCOC`, but punctuation that can be both prose and valid SMILES syntax remains inherently ambiguous.
