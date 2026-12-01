@@ -33,6 +33,8 @@ Feature 1: Conversational memory. The agent maintains explicit Python session st
 
 Feature 2: Molecule comparison. The agent supports prompts such as `Compare the logP of CCO and c1ccccc1.`, `Which has higher molecular weight, CCO or CCC?`, and `Which has fewer rings, CCO or c1ccccc1?`. Qwen identifies the comparison request, but Python computes both RDKit values and determines higher, lower, or equal using unrounded values with a small floating-point tolerance. The output shows both values and the comparison result. These comparisons are numeric property comparisons only and do not imply that one molecule is safer, healthier, or a better drug.
 
+Feature 3: Chemical name-to-SMILES conversion. Users can ask about a molecule by name instead of providing its SMILES string, using prompts such as What is the molecular weight of ethanol? or What is the logP of benzene?. The agent resolves the chemical name to a SMILES representation, validates it with RDKit, and calculates the requested properties through the existing RDKit tools. The response includes the resolved SMILES so the user can see which structure was used. If the name cannot be resolved or is ambiguous, the agent asks for clarification or a valid SMILES string rather than guessing the molecular structure.
+
 ## Generative AI Use
 
 OpenCode/ChatGPT was used to help plan the implementation, inspect the assignment requirements, write and revise `Homework2.py`, debug Qwen interpretation failures, add validation safeguards, and create automated tests. The generated code and tests were run locally in the provided `cdd203-hw2` environment during development.
